@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portfolio</title>
+    <style>
+        /* --- 1. การตั้งค่าพื้นฐาน (Reset & Base Styles) --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f4;
+        }
+
+        /* --- 2. ส่วนของ Navbar (CSS) --- */
+        .navbar {
+            background-color: #333; /* สีพื้นหลังแถบเมนู */
+            color: white;
+            display: flex;
+            justify-content: space-between; /* จัดโลโก้ซ้าย เมนูขวา */
+            align-items: center;
+            padding: 1rem 2rem;
+            position: sticky; /* ให้เมนูติดด้านบนตลอด */
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex; /* เรียงเมนูเป็นแนวนอน */
+            gap: 20px;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links li a:hover {
+            color: #ff9800; /* เปลี่ยนสีเมื่อเอาเมาส์ชี้ */
+        }
+
+        /* ปุ่ม Hamburger สำหรับมือถือ (ซ่อนไว้ก่อนในหน้าจอใหญ่) */
+        .burger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .burger div {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+
+        /* --- 3. ส่วนเนื้อหาตัวอย่าง (Content) --- */
+        .hero-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero-section h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        /* --- 4. Responsive Design (สำหรับมือถือและแท็บเลต) --- */
+        @media screen and (max-width: 768px) {
+            body {
+                overflow-x: hidden; /* ป้องกันเลื่อนซ้ายขวาเกินจอ */
+            }
+
+            .nav-links {
+                position: absolute;
+                right: 0px;
+                height: 92vh;
+                top: 8vh;
+                background-color: #333;
+                display: flex;
+                flex-direction: column; /* เปลี่ยนเป็นแนวตั้ง */
+                align-items: center;
+                justify-content: space-around; /* กระจายเมนู */
+                width: 50%;
+                transform: translateX(100%); /* ซ่อนเมนูไปทางขวา */
+                transition: transform 0.5s ease-in;
+            }
+
+            .nav-links li {
+                opacity: 0; /* ซ่อนตัวหนังสือไว้ก่อน */
+            }
+
+            .burger {
+                display: block; /* แสดงปุ่ม Hamburger */
+            }
+        }
+
+        /* คลาสที่จะถูกเติมโดย JavaScript เมื่อกดเมนู */
+        .nav-active {
+            transform: translateX(0%);
+        }
+
+        /* อนิเมชั่นให้เมนูค่อยๆ ปรากฏ */
+        @keyframes navLinkFade {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0px); }
+        }
+
+        .toggle .line1 { transform: rotate(-45deg) translate(-5px, 6px); }
+        .toggle .line2 { opacity: 0; }
+        .toggle .line3 { transform: rotate(45deg) translate(-5px, -6px); }
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="logo">MyPortfolio</a>
+        
+        <ul class="nav-links">
+    <li><a href="#home">หน้าแรก</a></li>
+    <li><a href="#about">เกี่ยวกับฉัน</a></li>
+    <li><a href="#projects">ผลงาน</a></li>
+    <li><a href="#contact">ติดต่อ</a></li>
+    
+    <li>
+        <a href="https://github.com/64143195-eng" target="_blank" style="background-color: white; color: #333; padding: 5px 10px; border-radius: 5px;">
+            GitHub Profile
+        </a>
+    </li>
+</ul>
+
+        <div class="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <section class="hero-section" id="home">
+        <h1>ยินดีต้อนรับสู่ Portfolio ของฉัน</h1>
+        <p>นักเรียน | นักพัฒนา | นักสร้างสรรค์</p>
+    </section>
+
+    <script>
+        const navSlide = () => {
+            const burger = document.querySelector('.burger');
+            const nav = document.querySelector('.nav-links');
+            const navLinks = document.querySelectorAll('.nav-links li');
+
+            burger.addEventListener('click', () => {
+                // สลับคลาสเพื่อเปิด/ปิดเมนู
+                nav.classList.toggle('nav-active');
+
+                // อนิเมชั่นข้อความเมนู
+                navLinks.forEach((link, index) => {
+                    if (link.style.animation) {
+                        link.style.animation = '';
+                    } else {
+                        link.style.animation = `navLinkFade 0.5s ease forwards ${index / 7 + 0.3}s`;
+                    }
+                });
+
+                // เปลี่ยนรูปทรงปุ่ม Burger เป็นกากบาท
+                burger.classList.toggle('toggle');
+            });
+        }
+
+        navSlide();
+    </script>
+</body>
+</html>
